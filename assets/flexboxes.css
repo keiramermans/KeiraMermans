@@ -1,0 +1,10 @@
+.two-columns {
+    display: flex;
+    gap: 20px; /* spacing between columns */
+}
+
+.column {
+    flex: 1; /* each column takes equal space */
+    flex: 2; 
+    flex: 3; 
+}

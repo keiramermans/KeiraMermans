@@ -1,0 +1,159 @@
+/* Navigation */
+
+.vertical-buttons {
+    font-family: 'Alata';
+    text-transform: uppercase;
+    font-weight: bold;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column; /* stack vertically */
+    gap: 1px; /* space between buttons */
+}
+
+.vertical-buttons li a {
+    display: block;           /* makes the entire link clickable */
+    padding: 0px 0px;
+    background-color: inherit;
+    color: inherit;
+    text-decoration: none;
+    border-radius: 6px;
+    text-align: left;
+    font-size: 1em;
+}
+
+.vertical-buttons li a:hover {
+    text-decoration: underline;
+}
+
+/* Horizontal top navigation: use with <nav class="top-nav"> */
+.top-nav {
+    font-family: 'Alata';
+    background: transparent; /* remove red header background */
+    padding: 1.25rem 0; /* keep vertical padding */
+    min-height: 4.25rem;
+    /* no border-radius; keep rectangle corners sharp */
+    box-shadow: none; /* remove shadow so header feels part of page */
+}
+.top-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: row;
+    gap: 0.75rem;
+    align-items: center;
+    justify-content: center; /* center buttons inside the heading */
+    flex-wrap: nowrap; /* keep buttons on a single line */
+    white-space: nowrap;
+}
+.top-nav li {
+    margin: 0;
+    display: inline-block;
+}
+.top-nav .nav-header {
+    display: block;
+    margin-bottom: 1rem; /* slightly larger spacing between title and nav buttons */
+}
+.top-nav .site-title {
+    color: #ffffff;
+    font-family: 'Savate', sans-serif; /* use Savate if available */
+    font-weight: 800; /* Savate bold italic */
+    font-size: 1.25rem; /* larger title size */
+    line-height: 1.1;
+    display: inline-block;
+    margin-bottom: 0.15rem;
+}
+
+/* subtitle under the site title */
+.top-nav .site-subtitle {
+    color: #ffffff;
+    font-family: 'Savate', sans-serif; /* use Savate if available */
+    font-weight: 700; /* Savate semibold italic*/
+    font-size: 0.95rem;
+    display: block;
+    margin-top: 0.05rem;
+    opacity: 0.95;
+}
+.top-nav a {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    text-decoration: none;
+    color: #ffffff; /* buttons in white */
+    font-family: 'Savate', sans-serif; /* use Savate if available */
+    font-weight: 700; /* bold */
+    text-transform: uppercase;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+.top-nav a:hover {
+    background: rgba(255,255,255,0.08);
+    text-decoration: none;
+}
+
+/* Make the active/current link stand out inside the bar */
+.top-nav a[aria-current="page"] {
+    background: #ffffff;
+    color: #63032E;
+}
+
+/* Increase gap between the top colored bar and the page content container */
+.top-nav + .container {
+    margin-top: 2rem;
+}
+
+@media (max-width: 600px) {
+    .top-nav + .container {
+        margin-top: 1rem;
+    }
+}
+
+/* Left-side dropdown menu */
+.left-menu {
+    position: fixed;
+    left: 0.75rem;
+    top: 1.25rem;
+    z-index: 120;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+.left-menu-button {
+    background: rgba(255,255,255,0.06);
+    color: #fff;
+    border: 0;
+    padding: 0.5rem 0.8rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Savate', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+.left-menu-panel {
+    width: 320px;
+    max-width: calc(100vw - 3rem);
+    background: rgba(0,0,0,0.06);
+    color: #fff;
+    border-radius: 10px;
+    padding: 0.6rem;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.25);
+    transform: translateX(-110%);
+    transition: transform 240ms ease, opacity 240ms ease;
+    opacity: 0;
+    pointer-events: none;
+}
+.left-menu.open .left-menu-panel {
+    transform: translateX(0%);
+    opacity: 1;
+    pointer-events: auto;
+}
+.left-menu-panel ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(120px,1fr)); gap:0.25rem; }
+.left-menu-panel li { margin:0; }
+.left-menu-panel a { display:block; padding:0.5rem 0.6rem; border-radius:6px; text-align:center; text-decoration:none; color:inherit; font-family:'Savate',sans-serif; font-weight:700; }
+.left-menu-panel a:hover { background: rgba(255,255,255,0.06); }
+
+@media (max-width:520px){
+    .left-menu-panel { width: 220px; }
+    .left-menu-panel ul { grid-template-columns: 1fr; }
+}

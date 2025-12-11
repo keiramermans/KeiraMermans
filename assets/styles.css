@@ -1,0 +1,145 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+
+
+body{
+    /* page background: gradient from deep maroon to muted mauve */
+    background: linear-gradient(135deg, #64002D 0%, #9E788F 100%);
+    color: #ffffff;
+    height: auto;
+    min-height: 100vh;
+    font-family: 'Alata';
+}
+
+header{
+    background: transparent;
+    font-family: 'Alata';
+
+}
+
+pre{
+    overflow: hidden;
+    font-size: .75em;
+}
+
+a{
+    font-weight: bold;
+}
+a:hover {
+    background-color: #F3E9E9;
+    color: #ffffff;
+}
+
+/* Container styling */
+.container {
+    font-family: 'Alata';
+    max-width: 65vw;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.title {
+    font-family:'Alata';
+    font-size: 1em;
+    font-weight: bold;
+    text-transform: capitalize;
+    margin-top: 2em;
+}
+
+
+h1 {
+    font-family: 'Alata';
+    text-transform: uppercase;
+}
+h2 {
+    font-family: 'Alata';
+}
+h3 {
+    font-family: 'Alata';
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+/* Smaller page-specific heading (used on week1) */
+.small-heading {
+    font-size: 1.25rem; /* smaller than default h1 */
+    text-transform: uppercase;
+    margin-top: 0.25rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Centered image with outline */
+.image-outlined {
+    text-align: center;
+    margin: 1rem 0;
+}
+.image-outlined img {
+    border: 2px solid #63032E;
+    padding: 0.5rem;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Simple centered image (no outline) */
+.image-center {
+    text-align: center;
+    margin: 1rem 0;
+}
+.image-center img {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    height: auto;
+    border: none;
+    padding: 0;
+}
+
+/* Pair of images side-by-side, centered */
+.image-pair {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin: 1rem 0;
+    flex-wrap: wrap;
+}
+.image-pair img {
+    display: block;
+    max-width: 45%;
+    height: auto;
+}
+
+/* Iframe section: keep original frame dimensions but scale them slightly to fit */
+.iframe-section {
+    /* show frames at 960x540; wrapper keeps layout stable and allows optional scaling on narrow viewports */
+    --frame-scale: 1; /* default: no additional scale */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    margin: 1.25rem 0;
+}
+.iframe-section .frame-wrap {
+    transform: scale(var(--frame-scale));
+    transform-origin: top center;
+}
+.iframe-section iframe {
+    /* requested visible frame size */
+    width: 960px;
+    height: 540px;
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    display: block;
+}
+
+/* On narrower screens, reduce the visual scale so the 960x540 frame fits comfortably */
+@media (max-width: 1200px) {
+    .iframe-section { --frame-scale: 0.9; }
+}
+@media (max-width: 900px) {
+    .iframe-section { --frame-scale: 0.8; }
+}
+@media (max-width: 600px) {
+    .iframe-section { --frame-scale: 0.7; }
+}
